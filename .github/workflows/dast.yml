@@ -36,7 +36,7 @@ jobs:
           done
           echo "The site did not answer 200, scanning anyway"
       - name: ZAP baseline scan (spider + passive rules, no attacks)
-        uses: zaproxy/action-baseline@v0.14.0
+        uses: zaproxy/action-baseline@v0.15.0
         with:
           target: ${{ env.TARGET }}
           rules_file_name: ".zap/rules.tsv"
