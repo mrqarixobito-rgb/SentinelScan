@@ -21,7 +21,7 @@ jobs:
     env:
       TARGET: ${{ github.event.inputs.target || vars.DAST_TARGET_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check that a target is set
         run: |
           if [ -z "$TARGET" ]; then echo "Set the DAST_TARGET_URL repository variable or pass a target."; exit 1; fi
