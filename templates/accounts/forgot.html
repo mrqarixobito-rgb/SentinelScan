@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Forgot password · {{ SITE_NAME }}{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/forgot.css' %}">{% endblock %}
+{% block shell %}
+<div class="fg-wrap">
+  <section class="fg-card" aria-labelledby="t">
+    <a class="brand" href="{% url 'home' %}" aria-label="Back to home">{% include "partials/_logo.html" %}<span>{{ SITE_NAME }}</span></a>
+    <div class="fg-badge"><svg class="ic"><use href="#i-key"/></svg></div>
+    <div class="stack" style="gap:8px"><h1 id="t" style="font-size:1.8rem">Forgot your password?</h1>
+      <p class="mute">Type your username, then message the administrator on WhatsApp. They will give you a temporary password, and you choose your own when you sign in.</p></div>
+    {% include "partials/_messages.html" %}
+    {% if wa_link %}
+      <div class="fg-ready"><p>Ready for <b class="mono">{{ username }}</b>. Press the button, then send the message in WhatsApp.</p>
+        <a class="wa-btn" href="{{ wa_link }}" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>Message the admin on WhatsApp</a></div>
+    {% else %}
+    <form method="post" class="stack" novalidate>
+      {% csrf_token %}
+      <div><label class="form-label" for="username">Username</label><input class="form-control" id="username" name="username" value="{{ username }}" autocomplete="username" required autofocus maxlength="150" placeholder="your username"></div>
+      {% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
+      <button class="dgbtn is-primary" type="submit">Continue</button>
+    </form>
+    {% endif %}
+    <div class="fg-links"><a href="{% url 'accounts:login' %}">Back to sign in</a></div>
+  </section>
+</div>
+{% endblock %}

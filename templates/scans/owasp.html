@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}OWASP coverage · {{ SITE_NAME }}{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/pages/owasp.css' %}">{% endblock %}
+{% block content %}
+<div class="page-h"><div><h1>OWASP Top 10:2025 coverage</h1>
+  <p class="mute">What SentinelScan tests, what the development pipeline tests, and what still needs a person. No category is claimed to be fully covered.</p></div></div>
+
+<div class="panel mb-4 owasp-intro">
+  <div><b>The scanner is a lightweight DAST.</b> It sends real requests to a running website and judges the responses, with {{ n_checks }} deterministic checks on headers, cookies, HTTPS and TLS. It does not try to attack the site, so it cannot find injection or access-control bugs.</div>
+  <div><b>The pipeline adds the rest.</b> On every push GitHub Actions runs the unit tests, Bandit (static analysis) and pip-audit (dependencies). A scheduled OWASP ZAP baseline scan tests the deployed site.</div>
+</div>
+
+<div class="owasp-grid">
+  {% for r in rows %}
+  <article class="panel owasp-card s-{{ r.status }}">
+    <div class="owasp-head"><span class="owasp-code">{{ r.code }}</span><h2>{{ r.name }}</h2></div>
+    <p class="mute">{{ r.what }}</p>
+    <span class="chip st-{{ r.status }}">{{ r.label }}</span>
+    <p class="how">{{ r.how }}</p>
+    {% if r.checks %}<div class="hrow" style="gap:6px;flex-wrap:wrap">{% for c in r.checks %}<span class="chip c-owasp" title="{{ c.cwe }}">{{ c.title }}</span>{% endfor %}</div>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+<p class="mute mt-4">Mapping of checks to categories is our own, based on the closest OWASP category and CWE. Source: <a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener noreferrer">owasp.org/Top10/2025</a>.</p>
+{% endblock %}

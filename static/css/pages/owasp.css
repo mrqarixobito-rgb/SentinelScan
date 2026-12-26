@@ -1,0 +1,12 @@
+/* OWASP coverage page: intro panel and a grid of ten category cards. */
+.owasp-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.owasp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.owasp-card{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.owasp-head{display:flex;gap:12px;align-items:center}
+.owasp-head h2{font-size:1.05rem;margin:0}
+.owasp-code{font-family:var(--font-mono);font-weight:700;padding:4px 8px;border-radius:8px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.owasp-card .how{font-size:.92rem;margin:0}
+.st-scanner{border-color:var(--ok);color:var(--ok)}
+.st-pipeline{border-color:var(--accent);color:var(--accent)}
+.st-manual{border-color:var(--med);color:var(--med)}
+.c-owasp{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}

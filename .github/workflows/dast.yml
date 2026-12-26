@@ -1,0 +1,46 @@
+name: DAST (OWASP ZAP baseline on the deployed site)
+
+# Dynamic testing of the LIVE site. Run it only against a site you own.
+# Set the repository variable DAST_TARGET_URL (Settings > Secrets and variables > Actions > Variables),
+# for example https://your-app.onrender.com, or type the URL when you start the workflow by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Site to scan (must be yours)"
+        required: false
+  schedule:
+    - cron: "0 3 * * 1"   # every Monday, 03:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  zap-baseline:
+    runs-on: ubuntu-latest
+    env:
+      TARGET: ${{ github.event.inputs.target || vars.DAST_TARGET_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that a target is set
+        run: |
+          if [ -z "$TARGET" ]; then echo "Set the DAST_TARGET_URL repository variable or pass a target."; exit 1; fi
+          echo "Scanning $TARGET"
+      - name: Wake the site up (free hosting sleeps when idle)
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 60 "$TARGET/" || true)
+            echo "attempt $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 15
+          done
+          echo "The site did not answer 200, scanning anyway"
+      - name: ZAP baseline scan (spider + passive rules, no attacks)
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ env.TARGET }}
+          rules_file_name: ".zap/rules.tsv"
+          cmd_options: "-a"
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap_baseline_report
